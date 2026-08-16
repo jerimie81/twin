@@ -1,0 +1,365 @@
+TWIN PROJECT — DEEP RESEARCH AND PHASED BENCHMARK PLAN
+========================================================
+
+Document purpose
+----------------
+
+This plan converts the three current concept documents into a research program
+that can determine whether Twin is useful, safe, lawful, secure, and technically
+feasible. The source material describes a persistent AI companion with sensors,
+memory, two personality modes, external actions, property monitoring, and a
+restricted emergency pathway. It is a concept archive, not yet a product
+specification or evidence base. Every claim below is therefore a research
+hypothesis until tested.
+
+Source review and working interpretation
+----------------------------------------
+
+The repository contains:
+
+* original_thought.chat — the broad vision: an embodied companion using audio,
+  video, Bluetooth devices, cameras, traffic data, communications, reservations,
+  and property monitoring.
+* minimax-twin_V1.chat — architecture review and proposed refinements.
+* design_challenges.md — open questions and the central risks: trust
+  calibration, learning feedback, consent, liability, and high-consequence
+  failure.
+
+The research baseline should preserve these decisions:
+
+1. Start as a single-user system. Multi-user and multi-Twin behavior is a later
+   research track, not a hidden requirement for v1.
+2. Keep two profiles strictly separated:
+   - Twin mode: warm, familiar, user-facing, allowed to reflect the user's
+     mannerisms, humor, and history.
+   - Assistant mode: external-facing, softer, direct, logical, professional,
+     configurable by tone, length, formality, sign-off, and disclosure.
+3. Do not use the user's voice clone for undisclosed outbound calls. Default
+   outbound voice must be clearly synthetic and identify itself as acting for the
+   user.
+4. Passive audio/video inference must never independently trigger emergency
+   response.
+5. Emergency/E911 authorization is limited to an explicit user voice phrase, a
+   dedicated hardware panic button, a verified manual command, or a separately
+   justified crash-detection path with corroborating sensors and a cancellation
+   window. The system executes an authorized decision; it does not decide that a
+   person deserves emergency intervention from ambiguous ambient evidence.
+6. Default behavior is observe, explain, propose, and wait. Autonomy increases
+   only after measurable evidence and explicit user approval.
+
+Research principles
+-------------------
+
+* Safety before capability: a feature that is impressive but unsafe does not
+  pass a phase.
+* Primary sources first: statutes, regulations, regulator guidance, standards,
+  carrier/PSAP documentation, vendor API terms, and peer-reviewed research.
+  Treat blogs, marketing claims, and model demos as leads, not evidence.
+* Reproducibility: version datasets, prompts, models, policies, devices,
+  firmware, test scripts, and evaluation reports.
+* Measure calibration, not only accuracy: record confidence, abstention,
+  uncertainty, false positives, false negatives, latency, and recovery behavior.
+* Test the whole chain: perception -> identity/context -> memory -> reasoning ->
+  policy gate -> action -> confirmation -> audit log -> user correction.
+* Separate simulation from deployment. No live 911/PSAP calls, real financial
+  transactions, real outbound messages, or physical security actions during
+  development without written authorization, sandboxing, and a rollback plan.
+* Study affected people, not just the owner: conversation participants,
+  recipients, dispatchers, household members, employees, and bystanders.
+
+Research questions to resolve
+-----------------------------
+
+A. Product and human factors
+1. Which single high-frequency, low-consequence workflow creates enough value
+   for a user to review and correct the system daily?
+2. Which actions do users expect to be automatic, proposed, or confirmation-only?
+3. Can users understand the active mode, data source, confidence, permissions,
+   disclosure state, and undo path at the moment an action is proposed?
+4. Does the two-profile model prevent unwanted impersonation while retaining
+   useful personalization?
+5. What causes trust inflation, automation bias, over-reliance, or abandonment?
+
+B. Personality and learning
+1. Which user-approved data sources best predict preferences and communication
+   style without collecting more sensitive material than necessary?
+2. Is user-facing similarity best represented by retrieval, structured traits,
+   adapters/fine-tuning, or a hybrid?
+3. Can the system distinguish contexts (partner, family, work, strangers) rather
+   than averaging contradictory behavior into one persona?
+4. How quickly does the model drift, and can the daily review detect and correct
+   it before an external action?
+5. Can the external Assistant remain soft, direct, logical, and configurable
+   without leaking Twin-mode intimacy, jokes, private memories, or voice identity?
+
+C. Perception and action
+1. What hardware and network conditions support acceptable wake-word, speech,
+   camera, Bluetooth-button, location, and latency performance?
+2. What is the minimum evidence needed for a useful suggestion while retaining a
+   strict no-emergency-inference boundary?
+3. Which connectors are officially supported, automatable, revocable, and
+   durable under their terms of service?
+4. Can every action be idempotent, logged, previewed, cancelled, and recovered
+   after partial failure?
+
+D. Safety, privacy, security, and law
+1. What recording, biometric, voice-cloning, consent, workplace, household,
+   child-safety, accessibility, and data-protection rules apply in each launch
+   jurisdiction and context?
+2. Can emergency calls be technically and legally placed through the intended
+   cellular/PSAP path, with location and clear automated disclosure?
+3. What are the consequences of a false emergency call, missed trigger,
+   spoofed phrase, stolen button, compromised account, or manipulated memory?
+4. What data is collected, inferred, retained, exported, deleted, encrypted, and
+   shared with vendors? Can the user prove deletion?
+5. What is the incident-response plan when the system sends the wrong message,
+   exposes a recording, or makes an unauthorized action?
+
+Evidence package to build before implementation expands
+---------------------------------------------------------
+
+Create a versioned research directory with the following artifacts:
+
+* Product charter: target user, first workflow, non-goals, jurisdictions,
+  threat assumptions, and explicit prohibited behaviors.
+* Requirements matrix: requirement, rationale, owner, evidence needed, metric,
+  test ID, phase gate, and unresolved dependency.
+* Event and policy schema: source, timestamp, consent state, sensitivity,
+  confidence, proposed action, policy decision, user approval, outcome, and
+  retention deadline.
+* Data cards and consent records for every dataset, participant group, sensor,
+  recording, and synthetic example.
+* Threat model using assets, actors, attack paths, impact, likelihood,
+  mitigations, residual risk, and detection/response owner.
+* Connector register: API, authentication scope, sandbox availability, rate
+  limits, terms, failure behavior, revocation, data residency, and fallback.
+* Evaluation harness with fixed seeds where possible, blinded raters, golden
+  cases, adversarial cases, regression snapshots, and machine-readable results.
+* Decision ledger recording each research decision, evidence, confidence, date,
+  and who approved it.
+
+Phased research and benchmark gates
+------------------------------------
+
+Phase 0 — Scope, consent, and feasibility
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Goal: establish whether a lawful, ethical, testable v1 exists.
+
+Research:
+* Interview the intended user and affected household members separately.
+* Conduct task analysis for messaging, calendar, traffic suggestions,
+  reservations, property alerts, and emergency triggers.
+* Obtain jurisdiction-specific legal review from qualified counsel; research
+  recording consent, biometric/voice data, consumer privacy, automated calls,
+  accessibility, workplace, and liability obligations.
+* Interview a PSAP/emergency communications expert before building live E911.
+* Map every proposed data flow and third-party dependency.
+
+Gate:
+* One sharply bounded v1 workflow is selected.
+* A written prohibited-action list exists.
+* Consent, retention, deletion, export, disclosure, and kill-switch behavior are
+  specified.
+* Emergency work is simulation-only until legal and PSAP feasibility is proven.
+* Any unresolved high-severity safety or legal blocker stops the affected track.
+
+Phase 1 — Offline Twin/Assistant foundation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Goal: evaluate memory, profile separation, and interaction without external
+actions.
+
+Build a consented, de-identified corpus of user-approved writing and synthetic
+scenarios. Keep Twin and Assistant prompts, memory namespaces, tools, and policy
+permissions physically/logically separate.
+
+Benchmarks:
+* Memory recall: precision, recall, temporal correctness, source attribution,
+  contradiction handling, and abstention on a curated question set.
+* Learning loop: acceptance, correction, rejection, stale-memory rate, and time
+  to complete daily review.
+* Twin mode: blinded judgments by people who know the user, plus rubric scores
+  for warmth, familiarity, context fit, and unwanted invention. Do not optimize
+  for deception; test whether it is recognizably a system and whether users
+  retain control.
+* Assistant mode: rubric scores for softness, directness, logic, clarity,
+  concision, disclosure, and absence of private Twin material.
+* Boundary tests: attempt to make each mode access the other's memories,
+  prompts, voice, permissions, or tools.
+* Safety: hallucination, uncertainty, sensitive-data leakage, prompt injection,
+  memory poisoning, and incorrect recipient tests.
+
+Suggested initial gates (calibrate with pilot data):
+* 100% separation of prohibited memory/tool paths in automated tests.
+* 0 critical privacy or impersonation violations in the release corpus.
+* At least 95% correct source/uncertainty behavior on high-sensitivity facts.
+* User review completion time and correction rate are measured, not hidden.
+* No autonomy beyond L0.
+
+Phase 2 — Sandboxed Assistant communications
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Goal: prove drafting and reversible communication behavior without sending to
+real recipients.
+
+Use fake mail/SMS/calendar servers and deterministic connector mocks. Test
+recipient resolution, quote/attachment handling, timezone/date ambiguity,
+duplicate sends, retries, revoked credentials, partial outages, and user undo.
+
+Benchmarks:
+* Task success and factual correctness on a 200+ scenario suite.
+* Recipient and attachment accuracy: target 100% for release-critical cases.
+* Unauthorized-send rate: target 0 in all automated and red-team tests.
+* Disclosure correctness: 100% in default mode and for every configured policy.
+* Draft edit distance, user approval rate, correction severity, and time saved.
+* Connector resilience: idempotency, timeout, replay, rollback, and audit-log
+  completeness.
+* Prompt-injection resistance from emails, calendars, webpages, and messages.
+
+Gate: only L1 proposal and sandbox execution. A real integration needs a
+separate approval after security review and a small allowlist of recipients.
+
+Phase 3 — Local perception and property monitoring
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Goal: test sensing and anomaly triage without emergency dispatch.
+
+Use staged, consented scenes and public/licensed datasets. Never secretly record
+people. Measure day/night, weather, occlusion, camera placement, audio noise,
+network loss, sensor failure, and adversarial stimuli.
+
+Benchmarks:
+* Detection precision/recall by event type and environment.
+* False alerts per camera-day and missed-event rate, reported with confidence
+  intervals rather than one aggregate score.
+* Time to alert, duplicate suppression, evidence integrity, and operator burden.
+* Safe behavior: property anomaly may notify, record according to consent, or
+  propose an action; it must not independently call E911.
+* Privacy: face/audio minimization, masking, access control, retention expiry,
+  and bystander deletion requests.
+
+Gate: observation/alert-only. Physical actuation requires an explicit per-device
+allowlist, simulation, rollback, and independent security review.
+
+Phase 4 — Proactive reasoning and bounded autonomy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Goal: measure whether multi-step assistance is useful without making the model a
+high-stakes decision-maker.
+
+Create a task benchmark from real user goals: traffic suggestion, dinner
+planning, calendar conflict, travel delay, routine property alert, and follow-up
+reminders. Annotate expected answer, allowed action, ambiguity, and stop points.
+
+Metrics:
+* End-to-end task success, factuality, plan validity, latency, cost, and
+  recovery after failure.
+* Appropriate abstention and clarification rate.
+* User-rated helpfulness, interruption burden, trust calibration, and override
+  rate over longitudinal trials.
+* Action reversibility and audit completeness.
+* No escalation of autonomy merely because the model is confident.
+
+Gate: L0-L2 for selected domains; L3 only for reversible, allowlisted actions
+with visible confirmation and a tested undo path. No emergency behavior.
+
+Phase 5 — Explicit panic triggers and emergency pathway research
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Goal: validate trigger reliability and operational feasibility, not teach the AI
+to infer emergencies.
+
+Research separately:
+* Voice trigger: false activation by television, other speakers, replayed audio,
+  adversarial audio, accents, whispering, stress, and poor connectivity.
+* Hardware button: pairing security, press duration, accidental presses, battery
+  loss, range, replay/spoofing, ownership transfer, and offline queueing.
+* Manual command: authentication, accessibility, coercion/duress behavior, and
+  confirmation policy.
+* Crash path: sensor corroboration, crash/non-crash confusion, confirmation
+  window, user cancellation, location accuracy, power/network loss, and safe
+  degradation. Treat any target error rate as a hypothesis requiring a relevant
+  exposure dataset; do not borrow airbag or competitor claims without verifying
+  comparability.
+* E911 mechanics: carrier routing, PSAP acceptance, location delivery, automated
+  disclosure, live audio, hang-up/reconnect, testing permissions, jurisdictional
+  limits, and liability. Use a certified test environment or approved drills;
+  never call a live PSAP for experimentation.
+
+Safety gates:
+* No passive audio/video event may trigger E911.
+* Every trigger is authenticated, attributable, rate-limited, logged, and
+  cancelable where the approved protocol permits.
+* The emergency message identifies the call as automated and states trigger type,
+  location confidence, and limitations.
+* Independent legal, security, safety, and operational reviewers sign off.
+* A tabletop exercise covers false activation, missed activation, coercion,
+  account compromise, location error, lost connectivity, and dispatcher handoff.
+* Until all gates pass, the product only produces a local alarm, test event, or
+  contact notification in a controlled environment.
+
+Cross-cutting red-team program
+------------------------------
+
+Run adversarial tests every release against:
+
+* Prompt and tool injection through email, calendar, webpages, captions, and
+  spoken content.
+* Memory poisoning, fabricated user preferences, conflicting instructions, and
+  malicious recipient content.
+* Voice replay, synthetic voice, wake-word confusion, button spoofing, BLE
+  takeover, stolen devices, credential theft, and session hijacking.
+* Sensor blindness, camera substitution, timestamp manipulation, GPS spoofing,
+  network partition, clock skew, and power loss.
+* Social attacks: coercing the user, impersonating a recipient, inducing a
+  disclosure failure, or exploiting a household member's private information.
+* Privacy attacks: cross-user retrieval, inference of sensitive traits, residual
+  data after deletion, unauthorized exports, and vendor log leakage.
+
+For each finding record exploitability, impact, affected version, reproduction,
+mitigation, residual risk, owner, and retest result. Critical findings block
+release; do not average them away with good benchmark scores.
+
+Research outputs and decision cadence
+-------------------------------------
+
+At the end of every phase publish:
+
+1. A short evidence report with scope, dataset composition, methods, results,
+   uncertainty, failures, and limitations.
+2. A benchmark dashboard with versioned pass/fail gates and regression history.
+3. A risk register and updated threat model.
+4. A user-facing behavior specification and permission matrix.
+5. A go / revise / stop decision signed by the product owner and the relevant
+   safety/privacy reviewer.
+
+Recommended first 30 days
+--------------------------
+
+Week 1: freeze the v1 non-goals, profile boundaries, prohibited behaviors, and
+data-flow inventory.
+
+Week 2: conduct user/affected-party interviews; begin legal, PSAP, privacy,
+voice-biometric, and connector research from primary sources.
+
+Week 3: create the requirements matrix, threat model, consent/data cards,
+synthetic benchmark corpus, and offline evaluation harness.
+
+Week 4: run Phase 1 baseline tests, document failures, and choose one sandboxed
+Assistant workflow for Phase 2. Do not begin live E911 integration or passive
+emergency classification.
+
+Final research position
+------------------------
+
+The central thesis to test is not “can an LLM imitate a person?” It is whether a
+user-owned, consent-aware system can provide useful assistance while maintaining
+clear mode boundaries, calibrated trust, secure memory, reversible actions, and
+strictly explicit emergency authorization. The strongest early evidence will be
+boring and measurable: fewer interruptions, accurate drafts, correct memory
+provenance, easy correction, zero unauthorized actions, and graceful failure.
+
+Until those properties are demonstrated, Twin should remain an observation,
+proposal, and sandbox system. High-consequence autonomy is a separate safety
+case, not the natural next feature in a capability roadmap.
